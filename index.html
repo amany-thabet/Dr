@@ -147,7 +147,6 @@ main {
   color: #75415F;
 }
 
-/* Photos: natural dimensions + reveal animation */
 .photo {
   margin: 35px auto 50px;
   max-width: 620px;
@@ -159,6 +158,12 @@ main {
 .photo.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .photo { transition: none; transform: none; }
+  .photo img, .heart { transition: none; animation: none; }
 }
 
 .photo img {
@@ -211,7 +216,6 @@ main {
   font-size: 1.12rem;
 }
 
-/* Letter */
 .letter {
   text-align: center;
   padding: 58px 4px 30px;
@@ -322,21 +326,38 @@ footer {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .photo {
-    transition: none;
-    transform: none;
-  }
-
-  .photo img, .heart {
-    transition: none;
-    animation: none;
-  }
+/* YouTube music player */
+.music-player {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 1000;
+  width: 220px;
+  background: white;
+  padding: 6px;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px #C72C7540;
+  overflow: hidden;
 }
+
+.music-player iframe {
+  display: block;
+  width: 100%;
+  height: 124px;
+  border: 0;
+  border-radius: 10px;
+}
+
+@media (max-width: 520px) {
+  .music-player {
+    width: 160px;
+    bottom: 10px;
+    right: 10px;
+  }
+
+  .music-player iframe { height: 90px; }
+}
+
 </style>
 </head>
 
@@ -372,7 +393,6 @@ footer {
     </p>
   </section>
 
-  <!-- CHAPTER ONE -->
   <section class="chapter">
     <div class="number">Chapter One</div>
     <h2>The Beginning</h2>
@@ -400,7 +420,6 @@ footer {
     </div>
   </section>
 
-  <!-- CHAPTER TWO -->
   <section class="chapter">
     <div class="number">Chapter Two</div>
     <h2>The Long Study Nights</h2>
@@ -436,7 +455,6 @@ footer {
     </figure>
   </section>
 
-  <!-- CHAPTER THREE -->
   <section class="chapter">
     <div class="number">Chapter Three</div>
     <h2>The Hospital Journey</h2>
@@ -472,7 +490,6 @@ footer {
     </figure>
   </section>
 
-  <!-- CHAPTER FOUR -->
   <section class="chapter">
     <div class="number">Chapter Four</div>
     <h2>The Girl Behind the White Coat</h2>
@@ -531,7 +548,6 @@ footer {
     </div>
   </section>
 
-  <!-- CHAPTER FIVE -->
   <section class="chapter">
     <div class="number">Chapter Five</div>
     <h2>Our Little Memories</h2>
@@ -558,22 +574,15 @@ footer {
     </figure>
   </section>
 
-  <!-- PERSONAL LETTER -->
   <section class="letter">
     <h2>One Last Thing, Doctor...</h2>
     <p class="words">There are a few words I wanted you to read from the heart.</p>
 
-    <button
-      class="heart"
-      id="heart"
-      aria-label="Open your letter"
-      aria-expanded="false"
-      aria-controls="letterContent">
+    <button class="heart" id="heart" aria-label="Open your letter" aria-expanded="false" aria-controls="letterContent">
       ♡
     </button>
 
     <div class="letter-content" id="letterContent">
-
       <p>My dearest Doaa,</p>
 
       <p>
@@ -673,13 +682,23 @@ footer {
         Your favourite Engineer, Manoon ♡<br>
         Made with love by Eng. Amany Thabet ♡
       </div>
-
     </div>
   </section>
 
 </main>
 
 <footer>Made with love, for a dream come true ♡</footer>
+
+<!-- The requested nasheed excerpt: 00:16 to 01:00 -->
+<div class="music-player">
+  <iframe
+    src="https://www.youtube.com/embed/e74tejgKHF4?start=16&end=60&autoplay=1&playsinline=1"
+    title="Background Nasheed"
+    allow="autoplay; encrypted-media; picture-in-picture"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+  </iframe>
+</div>
 
 <script>
 const heart = document.getElementById('heart');
@@ -701,7 +720,6 @@ heart.addEventListener('click', () => {
   }
 });
 
-// Photos reveal animation
 const photos = document.querySelectorAll('.photo');
 
 const observer = new IntersectionObserver(entries => {
