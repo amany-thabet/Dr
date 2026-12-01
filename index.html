@@ -1,129 +1,597 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8e8ed">
+<meta name="theme-color" content="#FFF0F7">
 <title>Dr. Doaa Abdullah — A Journey of a Dream</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
 <style>
-:root{ --pink: #EFA0C2;
-  --dark-pink: #B83268;
-  --light-pink: #FFF0F5;--cream:#fffaf4;--ink:#59444c;--line:#efd5dd}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--pale);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.7}
-.hero{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:42px 20px 54px;text-align:center;background:radial-gradient(circle at 15% 15%,#fff 0,transparent 30%),linear-gradient(145deg,#f8e8ed,#fff9f4 62%,#f5e0e7)}
-.hero img{width:min(88vw,560px);height: min(62vh,590px);object-fit:cover;border:9px solid #fff;border-radius:180px 180px 24px 24px;box-shadow:0 20px 55px #9b617329}
-.eyebrow{letter-spacing:.24em;text-transform:uppercase;font-size:.72rem;color:var(--deep);margin:28px 0 7px}
-h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600}h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.1;margin:0;color:#865267}
-.hero p{max-width:650px;font-size:1.03rem;margin:18px auto 0;color:#765d66}
-.scroll{margin-top:28px;color:var(--deep);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
-main{max-width:820px;margin:auto;padding:22px 20px 80px}
-.intro{text-align:center;padding:58px 10px 30px}
-.intro h2{font-size:2rem;color:#89566a;margin:0 0 12px}.intro p{max-width:610px;margin:auto;color:#806b72}
-.chapter{padding:52px 0 26px;border-top:1px solid var(--line);text-align:center}
-.chapter .number{font-size:.72rem;letter-spacing:.22em;color:#b57c90;text-transform:uppercase}
-.chapter h2{font-size:clamp(2rem,6vw,2.8rem);color:#89566a;margin:7px 0 10px}
-.chapter .words{max-width:590px;margin:0 auto 30px;color:#806b72}
-.photo{margin:28px auto 44px;max-width:620px}
-.photo img{display:block;width:100%;max-height:780px;object-fit:contain;background:#f3e8eb;border:7px solid white;border-radius:18px;box-shadow:0 12px 35px #81546717}
-.caption{font-family:'Playfair Display',serif;font-size:1.18rem;color:#985f75;margin:13px 10px 0}
-.caption-note{font-size:.88rem;color:#927c83;margin:3px 14px 0}
-.note{margin:25px auto 10px;max-width:610px;padding:22px 24px;border-radius:18px;background:#fff;border:1px solid #f2dce3;color:#795e68;font-family:'Playfair Display',serif;font-size:1.12rem}
-.letter{text-align:center;padding:58px 4px 30px;border-top:1px solid var(--line)}
-.letter h2{font-size:2.4rem;color:#89566a;margin:0 0 8px}
-.heart{border:0;background:none;font-size:4rem;cursor:pointer;display:inline-block;animation:beat 1.4s infinite;filter:drop-shadow(0 8px 8px #d98fa855);padding:8px 18px}
-.heart:focus-visible{outline:2px solid var(--deep);border-radius:50%}
-@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.14)}30%{transform:scale(1)}45%{transform:scale(1.09)}}
-.letter-content{display:none;text-align:left;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 24px;margin:22px auto 0;max-width:680px;box-shadow:0 15px 35px #81546712}
-.letter-content.show{display:block;animation:appear .55s ease}
-@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.letter-content p{margin:0 0 15px}.arabic{font-family:'Amiri',serif;font-size:1.25rem;line-height:2;text-align:right;direction:rtl;border-top:1px solid var(--line);padding-top:20px;margin-top:20px}
-.signature{text-align:center;font-family:'Playfair Display',serif;color:#92566c;font-size:1.2rem;margin-top:30px}
-footer{text-align:center;padding:30px 20px 45px;color:#a17d89;font-size:.8rem}
-@media(max-width:520px){.hero{min-height:86vh}.hero img{height:52vh}.photo img{border-width:5px;border-radius:14px}.letter-content{padding:21px 18px}}
+:root {
+  --pink: #F28DB8;
+  --dark-pink: #C72C75;
+  --light-pink: #FFF0F7;
+  --pale: #FFF0F7;
+  --deep: #873B70;
+  --ink: #54243F;
+  --line: #E8B5D0;
+  --berry: #873B70;
+  --hot-pink: #E85D9E;
+  --lavender: #E8B5D0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--pale);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.7;
+}
+
+.hero {
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 42px 20px 54px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 12% 12%, #ffffff 0, transparent 28%),
+    radial-gradient(circle at 88% 80%, #f7c5dc 0, transparent 32%),
+    linear-gradient(145deg, #ffe1ef, #fff0f7 52%, #f6d5e8);
+}
+
+.hero img {
+  width: min(88vw, 560px);
+  height: min(62vh, 590px);
+  object-fit: cover;
+  border: 9px solid #fff7fb;
+  border-radius: 180px 180px 24px 24px;
+  box-shadow: 0 20px 55px #c72c7540;
+}
+
+.eyebrow {
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  font-size: .72rem;
+  color: var(--deep);
+  margin: 28px 0 7px;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 7vw, 4.6rem);
+  line-height: 1.1;
+  margin: 0;
+  color: var(--berry);
+}
+
+.hero p {
+  max-width: 650px;
+  font-size: 1.03rem;
+  margin: 18px auto 0;
+  color: #75415F;
+}
+
+.scroll {
+  margin-top: 28px;
+  color: var(--deep);
+  font-size: .8rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+main {
+  max-width: 820px;
+  margin: auto;
+  padding: 22px 20px 80px;
+}
+
+.intro {
+  text-align: center;
+  padding: 58px 10px 30px;
+}
+
+.intro h2 {
+  font-size: 2rem;
+  color: var(--berry);
+  margin: 0 0 12px;
+}
+
+.intro p {
+  max-width: 610px;
+  margin: auto;
+  color: #75415F;
+}
+
+.chapter {
+  padding: 52px 0 26px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.chapter .number {
+  font-size: .72rem;
+  letter-spacing: .22em;
+  color: var(--dark-pink);
+  text-transform: uppercase;
+}
+
+.chapter h2 {
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  color: var(--berry);
+  margin: 7px 0 10px;
+}
+
+.chapter .words {
+  max-width: 590px;
+  margin: 0 auto 30px;
+  color: #75415F;
+}
+
+.photo {
+  margin: 28px auto 44px;
+  max-width: 620px;
+  animation: appear .7s ease both;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  max-height: 780px;
+  object-fit: contain;
+  background: #FCE1EF;
+  border: 7px solid white;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px #C72C7526;
+}
+
+.caption {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.18rem;
+  color: var(--dark-pink);
+  margin: 13px 10px 0;
+}
+
+.caption-note {
+  font-size: .88rem;
+  color: #96617F;
+  margin: 3px 14px 0;
+}
+
+.note {
+  margin: 25px auto 10px;
+  max-width: 610px;
+  padding: 22px 24px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fff7fb, #ffe5f1);
+  border: 1px solid #E8B5D0;
+  color: #6D3155;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.12rem;
+}
+
+.letter {
+  text-align: center;
+  padding: 58px 4px 30px;
+  border-top: 1px solid var(--line);
+}
+
+.letter h2 {
+  font-size: 2.4rem;
+  color: var(--berry);
+  margin: 0 0 8px;
+}
+
+.heart {
+  border: 0;
+  background: linear-gradient(135deg, #F28DB8, #C72C75);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-size: 4.3rem;
+  cursor: pointer;
+  display: inline-block;
+  animation: beat 1.4s infinite;
+  filter: drop-shadow(0 8px 10px #E85D9E80);
+  padding: 8px 18px;
+}
+
+.heart:focus-visible {
+  outline: 2px solid var(--deep);
+  border-radius: 50%;
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.14); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.09); }
+}
+
+.letter-content {
+  display: none;
+  text-align: left;
+  background: linear-gradient(145deg, #fff7fb, #ffe5f1);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 26px 24px;
+  margin: 22px auto 0;
+  max-width: 680px;
+  box-shadow: 0 15px 35px #C72C7520;
+}
+
+.letter-content.show {
+  display: block;
+  animation: appear .55s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.letter-content p {
+  margin: 0 0 15px;
+}
+
+.arabic {
+  font-family: 'Amiri', serif;
+  font-size: 1.25rem;
+  line-height: 2;
+  text-align: right;
+  direction: rtl;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  margin-top: 20px;
+}
+
+.signature {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  color: var(--dark-pink);
+  font-size: 1.2rem;
+  margin-top: 30px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 20px 45px;
+  color: #965A7B;
+  font-size: .8rem;
+}
+
+@media(max-width:520px) {
+  .hero {
+    min-height: 86vh;
+  }
+
+  .hero img {
+    height: 52vh;
+  }
+
+  .photo img {
+    border-width: 5px;
+    border-radius: 14px;
+  }
+
+  .letter-content {
+    padding: 21px 18px;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header class="hero">
   <img src="photo-10.jpg" alt="Faculty building where the journey began">
-  <div class="eyebrow">A celebration of dedication, faith &amp; love</div>
+
+  <div class="eyebrow">
+    A celebration of dedication, faith &amp; love
+  </div>
+
   <h1>Dr. Doaa Abdullah</h1>
-  <p>Here, a journey began. Here, a dream was born — one she pursued with all her heart, trusting in Allah's grace to guide her along the way.</p>
-  <div class="scroll">A little journey through the memories · ↓</div>
+
+  <p>
+    Here, a journey began. Here, a dream was born — one she pursued
+    with all her heart, trusting in Allah's grace to guide her along the way.
+  </p>
+
+  <div class="scroll">
+    A little journey through the memories · ↓
+  </div>
 </header>
+
 <main>
+
   <section class="intro">
     <h2>For the Girl Who Made It</h2>
-    <p>Some dreams take years, countless prayers, quiet sacrifices, and a heart that refuses to give up. These memories are little pieces of a journey I am so proud to celebrate.</p>
+    <p>
+      Some dreams take years, countless prayers, quiet sacrifices,
+      and a heart that refuses to give up. These memories are little
+      pieces of a journey I am so proud to celebrate.
+    </p>
   </section>
 
   <section class="chapter">
-    <div class="number">Chapter One</div><h2>The Beginning</h2>
-    <p class="words">Every beautiful story has a first page. This was where new beginnings, unfamiliar halls, and a thousand little hopes started turning into something real.</p>
-    <figure class="photo"><img src="photo-16.jpg" alt="University building"><figcaption class="caption">The First Steps ♡</figcaption><p class="caption-note">A new chapter, a brave heart, and a dream waiting to unfold.</p></figure>
-    <figure class="photo"><img src="photo-10.jpg" alt="Faculty of Medicine building"><figcaption class="caption">Where It All Began</figcaption><p class="caption-note">One place, so many memories, and a future she worked so hard for.</p></figure>
-    <div class="note">“She walked in with a dream, and little by little, she became the woman who could make it come true.”</div>
+    <div class="number">Chapter One</div>
+    <h2>The Beginning</h2>
+
+    <p class="words">
+      Every beautiful story has a first page. This was where new beginnings,
+      unfamiliar halls, and a thousand little hopes started turning into something real.
+    </p>
+
+    <figure class="photo">
+      <img src="photo-16.jpg" alt="University building">
+      <figcaption class="caption">The First Steps ♡</figcaption>
+      <p class="caption-note">A new chapter, a brave heart, and a dream waiting to unfold.</p>
+    </figure>
+
+    <figure class="photo">
+      <img src="photo-10.jpg" alt="Faculty of Medicine building">
+      <figcaption class="caption">Where It All Began</figcaption>
+      <p class="caption-note">One place, so many memories, and a future she worked so hard for.</p>
+    </figure>
+
+    <div class="note">
+      “She walked in with a dream, and little by little,
+      she became the woman who could make it come true.”
+    </div>
   </section>
 
   <section class="chapter">
-    <div class="number">Chapter Two</div><h2>The Long Study Nights</h2>
-    <p class="words">Behind every achievement are pages filled with notes, long hours, tired eyes, and the determination to try one more time. I hope she knows how much every effort mattered.</p>
-    <figure class="photo"><img src="photo-04.jpg" alt="A countdown reminder"><figcaption class="caption">One Day Closer</figcaption><p class="caption-note">Counting the days, holding on to the dream.</p></figure>
-    <figure class="photo"><img src="photo-14.jpg" alt="Study desk"><figcaption class="caption">The Quiet Effort</figcaption><p class="caption-note">Little routines that carried a very big dream.</p></figure>
-    <figure class="photo"><img src="photo-17.jpg" alt="Books and study desk"><figcaption class="caption">Between Pages &amp; Prayers</figcaption><p class="caption-note">May Allah reward every unseen effort and every sincere prayer.</p></figure>
-    <figure class="photo"><img src="photo-18.jpg" alt="Study notes and books"><figcaption class="caption">Keep Going, Doctor</figcaption><p class="caption-note">Even the hardest chapters eventually turn into beautiful stories.</p></figure>
+    <div class="number">Chapter Two</div>
+    <h2>The Long Study Nights</h2>
+
+    <p class="words">
+      Behind every achievement are pages filled with notes, long hours,
+      tired eyes, and the determination to try one more time.
+      I hope she knows how much every effort mattered.
+    </p>
+
+    <figure class="photo">
+      <img src="photo-04.jpg" alt="A countdown reminder">
+      <figcaption class="caption">One Day Closer</figcaption>
+      <p class="caption-note">Counting the days, holding on to the dream.</p>
+    </figure>
+
+    <figure class="photo">
+      <img src="photo-14.jpg" alt="Study desk">
+      <figcaption class="caption">The Quiet Effort</figcaption>
+      <p class="caption-note">Little routines that carried a very big dream.</p>
+    </figure>
+
+    <figure class="photo">
+      <img src="photo-17.jpg" alt="Books and study desk">
+      <figcaption class="caption">Between Pages &amp; Prayers</figcaption>
+      <p class="caption-note">May Allah reward every unseen effort and every sincere prayer.</p>
+    </figure>
+
+    <figure class="photo">
+      <img src="photo-18.jpg" alt="Study notes and books">
+      <figcaption class="caption">Keep Going, Doctor</figcaption>
+      <p class="caption-note">Even the hardest chapters eventually turn into beautiful stories.</p>
+    </figure>
   </section>
 
   <section class="chapter">
-    <div class="number">Chapter Three</div><h2>The Hospital Journey</h2>
-    <p class="words">From learning in lecture halls to stepping into the hospital, the dream began to take shape. Every practical day brought her closer to the doctor she had always hoped to become.</p>
-    <figure class="photo"><img src="photo-06.jpg" alt="Hospital training"><figcaption class="caption">A Dream in a White Coat</figcaption><p class="caption-note">The first glimpses of the future she was building.</p></figure>
-    <figure class="photo"><img src="photo-07.jpg" alt="Clinical practice"><figcaption class="caption">Learning to Care</figcaption><p class="caption-note">More than knowledge — patience, kindness, and responsibility.</p></figure>
-    <figure class="photo"><img src="photo-08.jpg" alt="Hospital practical training"><figcaption class="caption">Growing Into Her Calling</figcaption><p class="caption-note">Every experience added something to the doctor within.</p></figure>
-    <figure class="photo"><img src="photo-11.jpg" alt="Hospital experience"><figcaption class="caption">Closer to the Dream</figcaption><p class="caption-note">One step, one lesson, one day at a time.</p></figure>
+    <div class="number">Chapter Three</div>
+    <h2>The Hospital Journey</h2>
+
+    <p class="words">
+      From learning in lecture halls to stepping into the hospital,
+      the dream began to take shape. Every practical day brought her
+      closer to the doctor she had always hoped to become.
+    </p>
+
+    <figure class="photo">
+      <img src="photo-06.jpg" alt="Hospital training">
+      <figcaption class="caption">A Dream in a White Coat</figcaption>
+      <p class="caption-note">The first glimpses of the future she was building.</p>
+    </figure>
+
+    <figure class="photo">
+      <img src="photo-07.jpg" alt="Clinical practice">
+      <figcaption class="caption">Learning to Care</figcaption>
+      <p class="caption-note">More than knowledge — patience, kindness, and responsibility.</p>
+    </figure>
+
+    <figure class="photo">
+      <img src="photo-08.jpg" alt="Hospital practical training">
+      <figcaption class="caption">Growing Into Her Calling</figcaption>
+      <p class="caption-note">Every experience added something to the doctor within.</p>
+    </figure>
+
+    <figure class="photo">
+      <img src="photo-11.jpg" alt="Hospital experience">
+      <figcaption class="caption">Closer to the Dream</figcaption>
+      <p class="caption-note">One step, one lesson, one day at a time.</p>
+    </figure>
   </section>
 
   <section class="chapter">
-    <div class="number">Chapter Four</div><h2>The Girl Behind the White Coat</h2>
-    <p class="words">And beyond all the studying and hospital days, there is Doaa — with her own beautiful spirit, her memories, her smiles, and all the little things that make her who she is. I am proud of the doctor, but just as happy for the girl who made it here.</p>
-    <figure class="photo"><img src="photo-05.jpg" alt="Doaa"><figcaption class="caption">Simply Her ♡</figcaption></figure>
-    <figure class="photo"><img src="photo-12.jpg" alt="Doaa holding a memory"><figcaption class="caption">A Moment to Remember</figcaption></figure>
-    <figure class="photo"><img src="photo-13.jpg" alt="Senior year memory"><figcaption class="caption">The Senior Chapter</figcaption></figure>
-    <figure class="photo"><img src="photo-15.jpg" alt="Doaa smiling"><figcaption class="caption">A Little Sunshine</figcaption></figure>
-    <figure class="photo"><img src="photo-19.jpg" alt="Doaa celebrating"><figcaption class="caption">Let Her Shine</figcaption></figure>
-    <figure class="photo"><img src="photo-20.jpg" alt="A personal memory"><figcaption class="caption">The Little Things Matter</figcaption></figure>
-    <figure class="photo"><img src="photo-21.jpg" alt="Doaa outdoors"><figcaption class="caption">This Is Your Moment</figcaption></figure>
-    <figure class="photo"><img src="photo-09.jpg" alt="A graduation celebration cake"><figcaption class="caption">A Sweet Little Celebration</figcaption><p class="caption-note">Because a milestone this beautiful deserves to be celebrated.</p></figure>
-    <div class="note">“I hope you always see in yourself the strength, beauty, and goodness that the people who love you see in you.”</div>
+    <div class="number">Chapter Four</div>
+    <h2>The Girl Behind the White Coat</h2>
+
+    <p class="words">
+      And beyond all the studying and hospital days, there is Doaa —
+      with her own beautiful spirit, her memories, her smiles, and all
+      the little things that make her who she is. I am proud of the doctor,
+      but just as happy for the girl who made it here.
+    </p>
+
+    <figure class="photo">
+      <img src="photo-05.jpg" alt="Doaa">
+      <figcaption class="caption">Simply Her ♡</figcaption>
+    </figure>
+
+    <figure class="photo">
+      <img src="photo-12.jpg" alt="Doaa holding a memory">
+      <figcaption class="caption">A Moment to Remember</figcaption>
+    </figure>
+
+    <figure class="photo">
+      <img src="photo-13.jpg" alt="Senior year memory">
+      <figcaption class="caption">The Senior Chapter</figcaption>
+    </figure>
+
+    <figure class="photo">
+      <img src="photo-15.jpg" alt="Doaa smiling">
+      <figcaption class="caption">A Little Sunshine</figcaption>
+    </figure>
+
+    <figure class="photo">
+      <img src="photo-19.jpg" alt="Doaa celebrating">
+      <figcaption class="caption">Let Her Shine</figcaption>
+    </figure>
+
+    <figure class="photo">
+      <img src="photo-20.jpg" alt="A personal memory">
+      <figcaption class="caption">The Little Things Matter</figcaption>
+    </figure>
+
+    <figure class="photo">
+      <img src="photo-21.jpg" alt="Doaa outdoors">
+      <figcaption class="caption">This Is Your Moment</figcaption>
+    </figure>
+
+    <figure class="photo">
+      <img src="photo-09.jpg" alt="A graduation celebration cake">
+      <figcaption class="caption">A Sweet Little Celebration</figcaption>
+      <p class="caption-note">Because a milestone this beautiful deserves to be celebrated.</p>
+    </figure>
+
+    <div class="note">
+      “I hope you always see in yourself the strength, beauty,
+      and goodness that the people who love you see in you.”
+    </div>
   </section>
 
   <section class="chapter">
-    <div class="number">Chapter Five</div><h2>Our Little Memories</h2>
-    <p class="words">And here are a few memories I get to keep close to my heart. I am grateful that your story is not only something I get to admire — it is also something I got to witness beside you.</p>
-    <figure class="photo"><img src="photo-01.jpg" alt="A memory together"><figcaption class="caption">Us, Along the Way ♡</figcaption></figure>
-    <figure class="photo"><img src="photo-02.jpg" alt="A photo together"><figcaption class="caption">So Many Memories, One Special Friendship</figcaption></figure>
-    <figure class="photo"><img src="photo-03.jpg" alt="A selfie together"><figcaption class="caption">Always Cheering for You</figcaption></figure>
+    <div class="number">Chapter Five</div>
+    <h2>Our Little Memories</h2>
+
+    <p class="words">
+      And here are a few memories I get to keep close to my heart.
+      I am grateful that your story is not only something I get to admire —
+      it is also something I got to witness beside you.
+    </p>
+
+    <figure class="photo">
+      <img src="photo-01.jpg" alt="A memory together">
+      <figcaption class="caption">Us, Along the Way ♡</figcaption>
+    </figure>
+
+    <figure class="photo">
+      <img src="photo-02.jpg" alt="A photo together">
+      <figcaption class="caption">So Many Memories, One Special Friendship</figcaption>
+    </figure>
+
+    <figure class="photo">
+      <img src="photo-03.jpg" alt="A selfie together">
+      <figcaption class="caption">Always Cheering for You</figcaption>
+    </figure>
   </section>
 
   <section class="letter">
     <h2>One Last Thing, Doctor...</h2>
     <p class="words">There are a few words I wanted you to read from the heart.</p>
-    <button class="heart" id="heart" aria-label="Open your letter" aria-expanded="false">♡</button>
+
+    <button class="heart" id="heart" aria-label="Open your letter" aria-expanded="false">
+      ♡
+    </button>
+
     <div class="letter-content" id="letter">
       <p>My dearest Doaa,</p>
-      <p>I don't think a few words could ever describe how happy and proud I am of you. I know this journey was not always easy, but you kept going, and today I get to see you reach a dream you once worked so hard for.</p>
-      <p>Seeing you become a doctor makes my heart so full. I hope this is only the beginning of a life filled with success, beautiful opportunities, kind people, and patients whose lives you make better. May Allah bless your knowledge, your steps, and everything that comes next.</p>
-      <p>Never forget how much you deserve this moment. I am, and will always be, so proud of you. Congratulations, Doctor. You did it! ♡</p>
-      <p class="arabic">دعاء حبيبتي،<br>مش عارفة أوصفلك قد إيه أنا فرحانة وفخورة بيكي. عارفة إن الطريق مكنش سهل، وإن وراه تعب وأيام كتير من المذاكرة والمحاولات، لكنك كملتي ووصلتي للحلم اللي تعبتي عشانه.<br>فرحتي بيكي كبيرة، ومش بس عشان بقيتي دكتورة، لكن عشان شفتك بتكبري وتحققي حاجة كنتِ بتتمنيها وتسعي ليها بكل قلبك. ربنا يجعل علمك سبب في شفاء ناس كتير، ويباركلك في خطواتك، ويفتحلك أبواب خير وفرح ونجاح أكبر من كل اللي بتحلمي بيه.<br>أتمنى تفضلي دايمًا فخورة بنفسك، وتفتكري إنك تستاهلي كل لحظة حلوة وصلتي ليها. أنا فخورة بيكي من قلبي، وفرحانة إني كنت جنبك وشوفت جزء من رحلتك. ألف مبروك يا دكتورة، وعقبال كل الأحلام اللي جاية. بحبك جدًا ♡</p>
-      <div class="signature">With love,<br>Your Engineer Amani ♡</div>
+
+      <p>
+        I don't think a few words could ever describe how happy and proud
+        I am of you. I know this journey was not always easy, but you kept
+        going, and today I get to see you reach a dream you once worked so hard for.
+      </p>
+
+      <p>
+        Seeing you become a doctor makes my heart so full. I hope this is
+        only the beginning of a life filled with success, beautiful opportunities,
+        kind people, and patients whose lives you make better.
+        May Allah bless your knowledge, your steps, and everything that comes next.
+      </p>
+
+      <p>
+        Never forget how much you deserve this moment. I am, and will always be,
+        so proud of you. Congratulations, Doctor. You did it! ♡
+      </p>
+
+      <p class="arabic">
+        دعاء حبيبتي،<br>
+        مش عارفة أوصفلك قد إيه أنا فرحانة وفخورة بيكي. عارفة إن الطريق مكنش سهل،
+        وإن وراه تعب وأيام كتير من المذاكرة والمحاولات، لكنك كملتي ووصلتي للحلم
+        اللي تعبتي عشانه.<br>
+        فرحتي بيكي كبيرة، ومش بس عشان بقيتي دكتورة، لكن عشان شفتك بتكبري وتحققي
+        حاجة كنتِ بتتمنيها وتسعي ليها بكل قلبك. ربنا يجعل علمك سبب في شفاء ناس كتير،
+        ويباركلك في خطواتك، ويفتحلك أبواب خير وفرح ونجاح أكبر من كل اللي بتحلمي بيه.<br>
+        أتمنى تفضلي دايمًا فخورة بنفسك، وتفتكري إنك تستاهلي كل لحظة حلوة وصلتي ليها.
+        أنا فخورة بيكي من قلبي، وفرحانة إني كنت جنبك وشوفت جزء من رحلتك.
+        ألف مبروك يا دكتورة، وعقبال كل الأحلام اللي جاية. بحبك جدًا ♡
+      </p>
+
+      <div class="signature">
+        With love,<br>
+        Your Engineer Amani ♡
+      </div>
     </div>
   </section>
+
 </main>
+
 <footer>Made with love, for a dream come true ♡</footer>
+
 <script>
-const heart=document.getElementById('heart'), letter=document.getElementById('letter');
-heart.addEventListener('click',()=>{const open=letter.classList.toggle('show');heart.setAttribute('aria-expanded',String(open));heart.textContent=open?'♥':'♡';if(open)setTimeout(()=>letter.scrollIntoView({behavior:'smooth',block:'nearest'}),80)});
+const heart = document.getElementById('heart');
+const letter = document.getElementById('letter');
+
+heart.addEventListener('click', () => {
+  const open = letter.classList.toggle('show');
+
+  heart.setAttribute('aria-expanded', String(open));
+  heart.textContent = open ? '♥' : '♡';
+
+  if (open) {
+    setTimeout(() => {
+      letter.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest'
+      });
+    }, 80);
+  }
+});
 </script>
-</body></html>
+
+</body>
+</html>
