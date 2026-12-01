@@ -99,6 +99,61 @@ h1 {
   text-transform: uppercase;
 }
 
+/* Music player in the hero section */
+.music-player {
+  width: min(90%, 340px);
+  margin: 24px auto 0;
+  padding: 13px;
+  text-align: center;
+  background: #FFF0F7;
+  border: 1px solid #E8B5D0;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px #C72C7520;
+}
+
+.music-title {
+  color: #873B70;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+}
+
+#musicToggle {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #F28DB8, #C72C75);
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+#musicToggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px #C72C7540;
+}
+
+#musicFrame {
+  margin-top: 12px;
+}
+
+#musicFrame iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  border: 0;
+  border-radius: 12px;
+}
+
+.music-note {
+  color: #96617F;
+  font-size: .75rem;
+  margin: 8px 0 0;
+}
+
 main {
   max-width: 820px;
   margin: auto;
@@ -160,12 +215,6 @@ main {
   transform: translateY(0);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .photo { transition: none; transform: none; }
-  .photo img, .heart { transition: none; animation: none; }
-}
-
 .photo img {
   display: block;
   width: 100%;
@@ -182,13 +231,6 @@ main {
 .photo img:hover {
   transform: scale(1.02);
   box-shadow: 0 20px 48px #C72C7545;
-}
-
-@media(max-width:520px) {
-  .photo img {
-    border-width: 4px;
-    border-radius: 24px;
-  }
 }
 
 .caption {
@@ -230,16 +272,17 @@ main {
 
 .heart {
   border: 0;
-  background: linear-gradient(135deg, #F28DB8, #C72C75);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+  background: transparent;
+  color: #C72C75;
+  -webkit-text-fill-color: #C72C75;
   font-size: 4.3rem;
   cursor: pointer;
   display: inline-block;
   animation: beat 1.4s infinite;
   filter: drop-shadow(0 8px 10px #E85D9E80);
   padding: 8px 18px;
+  position: relative;
+  z-index: 2;
 }
 
 .heart:focus-visible {
@@ -321,50 +364,28 @@ footer {
     height: 52vh;
   }
 
+  .photo img {
+    border-width: 5px;
+    border-radius: 14px;
+  }
+
   .letter-content {
     padding: 21px 18px;
   }
-}
 
-/* YouTube music player */
-.music-player {
-  position: fixed;
-  bottom: 18px;
-  right: 18px;
-  z-index: 1000;
-  width: 220px;
-  background: white;
-  padding: 6px;
-  border-radius: 14px;
-  box-shadow: 0 5px 20px #C72C7540;
-  overflow: hidden;
-}
-
-.music-player iframe {
-  display: block;
-  width: 100%;
-  height: 124px;
-  border: 0;
-  border-radius: 10px;
-}
-
-@media (max-width: 520px) {
   .music-player {
-    width: 160px;
-    bottom: 10px;
-    right: 10px;
+    width: min(95%, 320px);
   }
-
-  .music-player iframe { height: 90px; }
 }
-
 </style>
 </head>
 
 <body>
 
 <header class="hero">
-  <img src="photo-10.jpg" alt="Faculty building where the journey began">
+
+  <!-- First photo: University building -->
+  <img src="photo-16.jpg" alt="University building">
 
   <div class="eyebrow">
     A celebration of dedication, faith &amp; love
@@ -377,9 +398,34 @@ footer {
     with all her heart, trusting in Allah's grace to guide her along the way.
   </p>
 
+  <!-- Nasheed player at the beginning of the website -->
+  <div class="music-player">
+    <div class="music-title">A Little Song for Your Special Day ♡</div>
+
+    <button id="musicToggle" type="button">
+      ♫ Play the Nasheed
+    </button>
+
+    <div id="musicFrame">
+      <iframe
+        id="nasheedPlayer"
+        title="Nasheed for Doaa"
+        height="124"
+        src="https://www.youtube.com/embed/e74tejgKHF4?start=16&end=60&autoplay=1&playsinline=1"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <p class="music-note">
+      If the music doesn't start automatically, press the button above ♡
+    </p>
+  </div>
+
   <div class="scroll">
     A little journey through the memories · ↓
   </div>
+
 </header>
 
 <main>
@@ -393,6 +439,7 @@ footer {
     </p>
   </section>
 
+  <!-- CHAPTER ONE -->
   <section class="chapter">
     <div class="number">Chapter One</div>
     <h2>The Beginning</h2>
@@ -402,16 +449,13 @@ footer {
       unfamiliar halls, and a thousand little hopes started turning into something real.
     </p>
 
+    <!-- Second photo: Doaa in front of Faculty of Medicine -->
     <figure class="photo">
-      <img src="photo-10.jpg" alt="Faculty of Medicine building">
+      <img src="photo-10.jpg" alt="Doaa in front of the Faculty of Medicine">
       <figcaption class="caption">Where It All Began ♡</figcaption>
-      <p class="caption-note">The place where a beautiful dream first began to take shape.</p>
-    </figure>
-
-    <figure class="photo">
-      <img src="photo-16.jpg" alt="University building">
-      <figcaption class="caption">The First Steps</figcaption>
-      <p class="caption-note">A new chapter, a brave heart, and a dream waiting to unfold.</p>
+      <p class="caption-note">
+        One place, so many memories, and a future she worked so hard for.
+      </p>
     </figure>
 
     <div class="note">
@@ -420,6 +464,7 @@ footer {
     </div>
   </section>
 
+  <!-- CHAPTER TWO -->
   <section class="chapter">
     <div class="number">Chapter Two</div>
     <h2>The Long Study Nights</h2>
@@ -431,30 +476,31 @@ footer {
     </p>
 
     <figure class="photo">
-      <img src="photo-04.jpg" alt="A countdown reminder">
-      <figcaption class="caption">One Day Closer</figcaption>
-      <p class="caption-note">Counting the days, holding on to the dream.</p>
-    </figure>
-
-    <figure class="photo">
       <img src="photo-14.jpg" alt="Study desk">
       <figcaption class="caption">The Quiet Effort</figcaption>
-      <p class="caption-note">Little routines that carried a very big dream.</p>
+      <p class="caption-note">
+        Little routines that carried a very big dream.
+      </p>
     </figure>
 
     <figure class="photo">
       <img src="photo-17.jpg" alt="Books and study desk">
       <figcaption class="caption">Between Pages &amp; Prayers</figcaption>
-      <p class="caption-note">May Allah reward every unseen effort and every sincere prayer.</p>
+      <p class="caption-note">
+        May Allah reward every unseen effort and every sincere prayer.
+      </p>
     </figure>
 
     <figure class="photo">
       <img src="photo-18.jpg" alt="Study notes and books">
       <figcaption class="caption">Keep Going, Doctor</figcaption>
-      <p class="caption-note">Even the hardest chapters eventually turn into beautiful stories.</p>
+      <p class="caption-note">
+        Even the hardest chapters eventually turn into beautiful stories.
+      </p>
     </figure>
   </section>
 
+  <!-- CHAPTER THREE -->
   <section class="chapter">
     <div class="number">Chapter Three</div>
     <h2>The Hospital Journey</h2>
@@ -468,28 +514,37 @@ footer {
     <figure class="photo">
       <img src="photo-06.jpg" alt="Hospital training">
       <figcaption class="caption">A Dream in a White Coat</figcaption>
-      <p class="caption-note">The first glimpses of the future she was building.</p>
+      <p class="caption-note">
+        The first glimpses of the future she was building.
+      </p>
     </figure>
 
     <figure class="photo">
       <img src="photo-07.jpg" alt="Clinical practice">
       <figcaption class="caption">Learning to Care</figcaption>
-      <p class="caption-note">More than knowledge — patience, kindness, and responsibility.</p>
+      <p class="caption-note">
+        More than knowledge — patience, kindness, and responsibility.
+      </p>
     </figure>
 
     <figure class="photo">
       <img src="photo-08.jpg" alt="Hospital practical training">
       <figcaption class="caption">Growing Into Her Calling</figcaption>
-      <p class="caption-note">Every experience added something to the doctor within.</p>
+      <p class="caption-note">
+        Every experience added something to the doctor within.
+      </p>
     </figure>
 
     <figure class="photo">
       <img src="photo-11.jpg" alt="Hospital experience">
       <figcaption class="caption">Closer to the Dream</figcaption>
-      <p class="caption-note">One step, one lesson, one day at a time.</p>
+      <p class="caption-note">
+        One step, one lesson, one day at a time.
+      </p>
     </figure>
   </section>
 
+  <!-- CHAPTER FOUR -->
   <section class="chapter">
     <div class="number">Chapter Four</div>
     <h2>The Girl Behind the White Coat</h2>
@@ -539,15 +594,27 @@ footer {
     <figure class="photo">
       <img src="photo-09.jpg" alt="A graduation celebration cake">
       <figcaption class="caption">A Sweet Little Celebration</figcaption>
-      <p class="caption-note">Because a milestone this beautiful deserves to be celebrated.</p>
+      <p class="caption-note">
+        Because a milestone this beautiful deserves to be celebrated.
+      </p>
     </figure>
 
     <div class="note">
       “I hope you always see in yourself the strength, beauty,
       and goodness that the people who love you see in you.”
     </div>
+
+    <!-- Countdown screenshot: last photo before our shared memories -->
+    <figure class="photo">
+      <img src="photo-04.jpg" alt="A countdown reminder">
+      <figcaption class="caption">One Day Closer</figcaption>
+      <p class="caption-note">
+        Counting the days, holding on to the dream.
+      </p>
+    </figure>
   </section>
 
+  <!-- CHAPTER FIVE -->
   <section class="chapter">
     <div class="number">Chapter Five</div>
     <h2>Our Little Memories</h2>
@@ -574,15 +641,25 @@ footer {
     </figure>
   </section>
 
+  <!-- LETTER -->
   <section class="letter">
     <h2>One Last Thing, Doctor...</h2>
-    <p class="words">There are a few words I wanted you to read from the heart.</p>
+    <p class="words">
+      There are a few words I wanted you to read from the heart.
+    </p>
 
-    <button class="heart" id="heart" aria-label="Open your letter" aria-expanded="false" aria-controls="letterContent">
+    <button
+      class="heart"
+      id="heart"
+      type="button"
+      aria-label="Open your letter"
+      aria-expanded="false"
+      aria-controls="letterContent">
       ♡
     </button>
 
     <div class="letter-content" id="letterContent">
+
       <p>My dearest Doaa,</p>
 
       <p>
@@ -682,56 +759,65 @@ footer {
         Your favourite Engineer, Manoon ♡<br>
         Made with love by Eng. Amany Thabet ♡
       </div>
+
     </div>
   </section>
 
 </main>
 
-<footer>Made with love, for a dream come true ♡</footer>
-
-<!-- The requested nasheed excerpt: 00:16 to 01:00 -->
-<div class="music-player">
-  <iframe
-    src="https://www.youtube.com/embed/e74tejgKHF4?start=16&end=60&autoplay=1&playsinline=1"
-    title="Background Nasheed"
-    allow="autoplay; encrypted-media; picture-in-picture"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allowfullscreen>
-  </iframe>
-</div>
+<footer>
+  Made with love, for a dream come true ♡
+</footer>
 
 <script>
+/* Letter button */
 const heart = document.getElementById('heart');
 const letter = document.getElementById('letterContent');
 
 heart.addEventListener('click', () => {
-  const open = letter.classList.toggle('show');
+  const isOpen = letter.classList.toggle('show');
 
-  heart.setAttribute('aria-expanded', String(open));
-  heart.textContent = open ? '♥' : '♡';
+  heart.setAttribute('aria-expanded', String(isOpen));
+  heart.textContent = isOpen ? '♥' : '♡';
 
-  if (open) {
+  if (isOpen) {
     setTimeout(() => {
       letter.scrollIntoView({
         behavior: 'smooth',
         block: 'nearest'
       });
-    }, 80);
+    }, 100);
   }
 });
 
+/* Nasheed fallback button */
+const musicToggle = document.getElementById('musicToggle');
+const nasheedPlayer = document.getElementById('nasheedPlayer');
+
+musicToggle.addEventListener('click', () => {
+  nasheedPlayer.src =
+    'https://www.youtube.com/embed/e74tejgKHF4?start=16&end=60&autoplay=1&playsinline=1';
+
+  musicToggle.textContent = '♫ The Nasheed is ready';
+});
+
+/* Photo reveal animation */
 const photos = document.querySelectorAll('.photo');
 
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
 
-photos.forEach(photo => observer.observe(photo));
+  photos.forEach(photo => observer.observe(photo));
+} else {
+  photos.forEach(photo => photo.classList.add('visible'));
+}
 </script>
 
 </body>
