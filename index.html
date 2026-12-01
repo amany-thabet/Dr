@@ -153,15 +153,34 @@ main {
   animation: appear .7s ease both;
 }
 
+.photo {
+  margin: 35px auto 50px;
+  max-width: 620px;
+}
+
 .photo img {
   display: block;
   width: 100%;
-  max-height: 780px;
-  object-fit: contain;
-  background: #FCE1EF;
-  border: 7px solid white;
-  border-radius: 18px;
-  box-shadow: 0 12px 35px #C72C7526;
+  height: auto;
+  max-height: none;
+  object-fit: initial;
+  background: transparent;
+  border: 6px solid white;
+  border-radius: 32px;
+  box-shadow: 0 14px 38px #C72C7530;
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.photo img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 20px 48px #C72C7545;
+}
+
+@media(max-width:520px) {
+  .photo img {
+    border-width: 4px;
+    border-radius: 24px;
+  }
 }
 
 .caption {
@@ -302,6 +321,16 @@ footer {
   .letter-content {
     padding: 21px 18px;
   }
+}
+  .photo {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.photo.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 </style>
 </head>
@@ -527,43 +556,114 @@ footer {
       ♡
     </button>
 
-    <div class="letter-content" id="letter">
-      <p>My dearest Doaa,</p>
+<div class="letter-content" id="letter">
+  <p>My dearest Doaa,</p>
 
-      <p>
-        I don't think a few words could ever describe how happy and proud
-        I am of you. I know this journey was not always easy, but you kept
-        going, and today I get to see you reach a dream you once worked so hard for.
-      </p>
+  <p>
+    Do you remember the first day we met, back in Ramadan 2022?
+    I still remember that moment and how happy I was. I never knew
+    that this meeting would be the beginning of such a beautiful
+    friendship. I have loved you from the bottom of my heart ever
+    since, not for any particular reason, but simply for the sake
+    of Allah. No matter what moments we have been through, I am
+    grateful for this friendship and for everything I have learned
+    from you.
+  </p>
 
-      <p>
-        Seeing you become a doctor makes my heart so full. I hope this is
-        only the beginning of a life filled with success, beautiful opportunities,
-        kind people, and patients whose lives you make better.
-        May Allah bless your knowledge, your steps, and everything that comes next.
-      </p>
+  <p>
+    I sometimes wish we had joined the same university, so we could
+    have pursued our dreams side by side. But Allah had a different
+    plan for each of us. Our paths may have been different, and I
+    may have gone to the Faculty of Computers instead of Medicine,
+    but that has never changed how much I love you. Different paths
+    never meant distant hearts, because our friendship was built
+    on love for the sake of Allah.
+  </p>
 
-      <p>
-        Never forget how much you deserve this moment. I am, and will always be,
-        so proud of you. Congratulations, Doctor. You did it! ♡
-      </p>
+  <p>
+    I still remember watching you take one step after another
+    towards your dream. I used to wait for the day I could see you
+    walking into your college, wishing that Allah would let me
+    experience that feeling with you. And today, seeing you become
+    a doctor fills my heart with a happiness I can hardly describe.
+    I am so proud of the girl I have watched work so hard to reach
+    this moment.
+  </p>
 
-      <p class="arabic">
-        دعاء حبيبتي،<br>
-        مش عارفة أوصفلك قد إيه أنا فرحانة وفخورة بيكي. عارفة إن الطريق مكنش سهل،
-        وإن وراه تعب وأيام كتير من المذاكرة والمحاولات، لكنك كملتي ووصلتي للحلم
-        اللي تعبتي عشانه.<br>
-        فرحتي بيكي كبيرة، ومش بس عشان بقيتي دكتورة، لكن عشان شفتك بتكبري وتحققي
-        حاجة كنتِ بتتمنيها وتسعي ليها بكل قلبك. ربنا يجعل علمك سبب في شفاء ناس كتير،
-        ويباركلك في خطواتك، ويفتحلك أبواب خير وفرح ونجاح أكبر من كل اللي بتحلمي بيه.<br>
-        أتمنى تفضلي دايمًا فخورة بنفسك، وتفتكري إنك تستاهلي كل لحظة حلوة وصلتي ليها.
-        أنا فخورة بيكي من قلبي، وفرحانة إني كنت جنبك وشوفت جزء من رحلتك.
-        ألف مبروك يا دكتورة، وعقبال كل الأحلام اللي جاية. بحبك جدًا ♡
-      </p>
+  <p>
+    I pray that Allah blesses your knowledge, your steps, and your
+    future. May He make your knowledge a source of healing for
+    many people, open doors of goodness and success for you, and
+    reunite us in Jannah just as He brought us together in this life.
+    No matter where life takes us, I hope you always remember how
+    much you mean to me.
+  </p>
+
+  <p>
+    Congratulations, my dearest Doctor. I love you just as much
+    as I did on the first day, and I will always be proud of you.
+    Here's to all the beautiful dreams still waiting for you. ♡
+  </p>
+
+  <p class="arabic" dir="rtl">
+    دقدق حبيبتي،
+
+    <br><br>
+
+    فاكرة أول يوم اتقابلنا فيه؟ كان في شهر رمضان سنة 2022،
+    ومن هنا بدأت صداقتنا الجميلة. لسه فاكرة اللحظة دي، وقد إيه
+    كانت سعادتي كبيرة بيها. مكنتش أعرف وقتها إن اللقاء ده هيكون
+    بداية لصداقة غالية بالشكل ده. حبيتك من كل قلبي، ومش لسبب
+    معين، لكن حبًا في الله. ومهما حصل بينا من مواقف، هفضل ممتنة
+    لصداقتنا ولكل حاجة اتعلمتها منك.
+
+    <br><br>
+
+    ساعات كنت بتمنى إننا نكون في نفس الجامعة، ونحقق أحلامنا
+    جنب بعض، لكن ربنا كان كاتب لكل واحدة فينا طريق مختلف.
+    وبرغم إني ملتحقتش بنفس جامعتك، ولا قدرنا نعيش تفاصيل
+    رحلتنا الجامعية مع بعض، فضلت محبتك في قلبي زي ما هي.
+    يمكن دروبنا اختلفت، وأنا رحت كلية الحاسبات بدل الطب،
+    لكن اختلاف الطرق عمره ما كان معناه إن القلوب تبعد؛
+    لأن اللي جمعنا كان المحبة في الله.
+
+    <br><br>
+
+    برغم كل حاجة، لسه فاكرة إني كنت بشوفك بتاخدي خطوة
+    ورا خطوة ناحية حلمك. كنت بستنى اليوم اللي أشوفك فيه
+    وإنتِ رايحة كليتك، وأقول يا رب لعلّي أعيش معاها الشعور
+    ده. والنهارده، لما بشوفك بقيتي دكتورة، مش قادرة أوصف
+    فرحتي بيكي. أنا فخورة بالبنت اللي شفتها من البداية
+    وهي بتسعى وتتعب وتكمل لحد ما وصلت للحظة دي.
+
+    <br><br>
+
+    بدعي ربنا يباركلك في علمك وخطواتك ومستقبلك، ويجعل
+    علمك سبب في شفاء ناس كتير، ويفتحلك أبواب الخير والنجاح،
+    ويجمعنا في جنته زي ما جمعنا في الدنيا. ومهما الحياة
+    أخدت كل واحدة فينا في طريق، أتمنى تفضلي دايمًا فاكرة
+    إنتِ غالية عندي قد إيه.
+
+    <br><br>
+
+    مبروك يا دكتورتي وحبيبتي. بحبك زي أول يوم، وهفضل
+    دايمًا فخورة بيكي. وعقبال كل الأحلام الحلوة اللي لسه
+    مستنياكي. بحبك جدًا ♡
+  </p>
+
+  <div class="signature">
+    With love,<br>
+    Your favourite Engineer, Manoon ♡<br>
+    Made with love by Eng. Amany Thabet ♡
+  </div>
+</div>
+</section>
+
 
       <div class="signature">
         With love,<br>
-        Your Engineer Amani ♡
+        Your favourite Engineer manoon ♡
+        Made by Eng :Amany Thabet ♡
       </div>
     </div>
   </section>
@@ -591,6 +691,18 @@ heart.addEventListener('click', () => {
     }, 80);
   }
 });
+  const photos = document.querySelectorAll('.photo');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+photos.forEach(photo => observer.observe(photo));
 </script>
 
 </body>
