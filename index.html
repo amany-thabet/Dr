@@ -147,15 +147,18 @@ main {
   color: #75415F;
 }
 
-.photo {
-  margin: 28px auto 44px;
-  max-width: 620px;
-  animation: appear .7s ease both;
-}
-
+/* Photos: natural dimensions + reveal animation */
 .photo {
   margin: 35px auto 50px;
   max-width: 620px;
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.photo.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .photo img {
@@ -208,6 +211,7 @@ main {
   font-size: 1.12rem;
 }
 
+/* Letter */
 .letter {
   text-align: center;
   padding: 58px 4px 30px;
@@ -313,24 +317,25 @@ footer {
     height: 52vh;
   }
 
-  .photo img {
-    border-width: 5px;
-    border-radius: 14px;
-  }
-
   .letter-content {
     padding: 21px 18px;
   }
 }
-  .photo {
-  opacity: 0;
-  transform: translateY(25px);
-  transition: opacity .8s ease, transform .8s ease;
-}
 
-.photo.visible {
-  opacity: 1;
-  transform: translateY(0);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .photo {
+    transition: none;
+    transform: none;
+  }
+
+  .photo img, .heart {
+    transition: none;
+    animation: none;
+  }
 }
 </style>
 </head>
@@ -367,6 +372,7 @@ footer {
     </p>
   </section>
 
+  <!-- CHAPTER ONE -->
   <section class="chapter">
     <div class="number">Chapter One</div>
     <h2>The Beginning</h2>
@@ -377,15 +383,15 @@ footer {
     </p>
 
     <figure class="photo">
-      <img src="photo-16.jpg" alt="University building">
-      <figcaption class="caption">The First Steps ♡</figcaption>
-      <p class="caption-note">A new chapter, a brave heart, and a dream waiting to unfold.</p>
+      <img src="photo-10.jpg" alt="Faculty of Medicine building">
+      <figcaption class="caption">Where It All Began ♡</figcaption>
+      <p class="caption-note">The place where a beautiful dream first began to take shape.</p>
     </figure>
 
     <figure class="photo">
-      <img src="photo-10.jpg" alt="Faculty of Medicine building">
-      <figcaption class="caption">Where It All Began</figcaption>
-      <p class="caption-note">One place, so many memories, and a future she worked so hard for.</p>
+      <img src="photo-16.jpg" alt="University building">
+      <figcaption class="caption">The First Steps</figcaption>
+      <p class="caption-note">A new chapter, a brave heart, and a dream waiting to unfold.</p>
     </figure>
 
     <div class="note">
@@ -394,6 +400,7 @@ footer {
     </div>
   </section>
 
+  <!-- CHAPTER TWO -->
   <section class="chapter">
     <div class="number">Chapter Two</div>
     <h2>The Long Study Nights</h2>
@@ -429,6 +436,7 @@ footer {
     </figure>
   </section>
 
+  <!-- CHAPTER THREE -->
   <section class="chapter">
     <div class="number">Chapter Three</div>
     <h2>The Hospital Journey</h2>
@@ -464,6 +472,7 @@ footer {
     </figure>
   </section>
 
+  <!-- CHAPTER FOUR -->
   <section class="chapter">
     <div class="number">Chapter Four</div>
     <h2>The Girl Behind the White Coat</h2>
@@ -522,6 +531,7 @@ footer {
     </div>
   </section>
 
+  <!-- CHAPTER FIVE -->
   <section class="chapter">
     <div class="number">Chapter Five</div>
     <h2>Our Little Memories</h2>
@@ -548,123 +558,122 @@ footer {
     </figure>
   </section>
 
+  <!-- PERSONAL LETTER -->
   <section class="letter">
     <h2>One Last Thing, Doctor...</h2>
     <p class="words">There are a few words I wanted you to read from the heart.</p>
 
-    <button class="heart" id="heart" aria-label="Open your letter" aria-expanded="false">
+    <button
+      class="heart"
+      id="heart"
+      aria-label="Open your letter"
+      aria-expanded="false"
+      aria-controls="letterContent">
       ♡
     </button>
 
-<div class="letter-content" id="letter">
-  <p>My dearest Doaa,</p>
+    <div class="letter-content" id="letterContent">
 
-  <p>
-    Do you remember the first day we met, back in Ramadan 2022?
-    I still remember that moment and how happy I was. I never knew
-    that this meeting would be the beginning of such a beautiful
-    friendship. I have loved you from the bottom of my heart ever
-    since, not for any particular reason, but simply for the sake
-    of Allah. No matter what moments we have been through, I am
-    grateful for this friendship and for everything I have learned
-    from you.
-  </p>
+      <p>My dearest Doaa,</p>
 
-  <p>
-    I sometimes wish we had joined the same university, so we could
-    have pursued our dreams side by side. But Allah had a different
-    plan for each of us. Our paths may have been different, and I
-    may have gone to the Faculty of Computers instead of Medicine,
-    but that has never changed how much I love you. Different paths
-    never meant distant hearts, because our friendship was built
-    on love for the sake of Allah.
-  </p>
+      <p>
+        Do you remember the first day we met, back in Ramadan 2022?
+        I still remember that moment and how happy I was. I never knew
+        that this meeting would be the beginning of such a beautiful
+        friendship. I have loved you from the bottom of my heart ever
+        since, not for any particular reason, but simply for the sake
+        of Allah. No matter what moments we have been through, I am
+        grateful for this friendship and for everything I have learned
+        from you.
+      </p>
 
-  <p>
-    I still remember watching you take one step after another
-    towards your dream. I used to wait for the day I could see you
-    walking into your college, wishing that Allah would let me
-    experience that feeling with you. And today, seeing you become
-    a doctor fills my heart with a happiness I can hardly describe.
-    I am so proud of the girl I have watched work so hard to reach
-    this moment.
-  </p>
+      <p>
+        I sometimes wish we had joined the same university, so we could
+        have pursued our dreams side by side. But Allah had a different
+        plan for each of us. Our paths may have been different, and I
+        may have gone to the Faculty of Computers instead of Medicine,
+        but that has never changed how much I love you. Different paths
+        never meant distant hearts, because our friendship was built
+        on love for the sake of Allah.
+      </p>
 
-  <p>
-    I pray that Allah blesses your knowledge, your steps, and your
-    future. May He make your knowledge a source of healing for
-    many people, open doors of goodness and success for you, and
-    reunite us in Jannah just as He brought us together in this life.
-    No matter where life takes us, I hope you always remember how
-    much you mean to me.
-  </p>
+      <p>
+        I still remember watching you take one step after another
+        towards your dream. I used to wait for the day I could see you
+        walking into your college, wishing that Allah would let me
+        experience that feeling with you. And today, seeing you become
+        a doctor fills my heart with a happiness I can hardly describe.
+        I am so proud of the girl I have watched work so hard to reach
+        this moment.
+      </p>
 
-  <p>
-    Congratulations, my dearest Doctor. I love you just as much
-    as I did on the first day, and I will always be proud of you.
-    Here's to all the beautiful dreams still waiting for you. ♡
-  </p>
+      <p>
+        I pray that Allah blesses your knowledge, your steps, and your
+        future. May He make your knowledge a source of healing for
+        many people, open doors of goodness and success for you, and
+        reunite us in Jannah just as He brought us together in this life.
+        No matter where life takes us, I hope you always remember how
+        much you mean to me.
+      </p>
 
-  <p class="arabic" dir="rtl">
-    دقدق حبيبتي،
+      <p>
+        Congratulations, my dearest Doctor. I love you just as much
+        as I did on the first day, and I will always be proud of you.
+        Here's to all the beautiful dreams still waiting for you. ♡
+      </p>
 
-    <br><br>
+      <p class="arabic" dir="rtl">
+        دقدق حبيبتي،
 
-    فاكرة أول يوم اتقابلنا فيه؟ كان في شهر رمضان سنة 2022،
-    ومن هنا بدأت صداقتنا الجميلة. لسه فاكرة اللحظة دي، وقد إيه
-    كانت سعادتي كبيرة بيها. مكنتش أعرف وقتها إن اللقاء ده هيكون
-    بداية لصداقة غالية بالشكل ده. حبيتك من كل قلبي، ومش لسبب
-    معين، لكن حبًا في الله. ومهما حصل بينا من مواقف، هفضل ممتنة
-    لصداقتنا ولكل حاجة اتعلمتها منك.
+        <br><br>
 
-    <br><br>
+        فاكرة أول يوم اتقابلنا فيه؟ كان في شهر رمضان سنة 2022،
+        ومن هنا بدأت صداقتنا الجميلة. لسه فاكرة اللحظة دي، وقد إيه
+        كانت سعادتي كبيرة بيها. مكنتش أعرف وقتها إن اللقاء ده هيكون
+        بداية لصداقة غالية بالشكل ده. حبيتك من كل قلبي، ومش لسبب
+        معين، لكن حبًا في الله. ومهما حصل بينا من مواقف، هفضل ممتنة
+        لصداقتنا ولكل حاجة اتعلمتها منك.
 
-    ساعات كنت بتمنى إننا نكون في نفس الجامعة، ونحقق أحلامنا
-    جنب بعض، لكن ربنا كان كاتب لكل واحدة فينا طريق مختلف.
-    وبرغم إني ملتحقتش بنفس جامعتك، ولا قدرنا نعيش تفاصيل
-    رحلتنا الجامعية مع بعض، فضلت محبتك في قلبي زي ما هي.
-    يمكن دروبنا اختلفت، وأنا رحت كلية الحاسبات بدل الطب،
-    لكن اختلاف الطرق عمره ما كان معناه إن القلوب تبعد؛
-    لأن اللي جمعنا كان المحبة في الله.
+        <br><br>
 
-    <br><br>
+        ساعات كنت بتمنى إننا نكون في نفس الجامعة، ونحقق أحلامنا
+        جنب بعض، لكن ربنا كان كاتب لكل واحدة فينا طريق مختلف.
+        وبرغم إني ملتحقتش بنفس جامعتك، ولا قدرنا نعيش تفاصيل
+        رحلتنا الجامعية مع بعض، فضلت محبتك في قلبي زي ما هي.
+        يمكن دروبنا اختلفت، وأنا رحت كلية الحاسبات بدل الطب،
+        لكن اختلاف الطرق عمره ما كان معناه إن القلوب تبعد؛
+        لأن اللي جمعنا كان المحبة في الله.
 
-    برغم كل حاجة، لسه فاكرة إني كنت بشوفك بتاخدي خطوة
-    ورا خطوة ناحية حلمك. كنت بستنى اليوم اللي أشوفك فيه
-    وإنتِ رايحة كليتك، وأقول يا رب لعلّي أعيش معاها الشعور
-    ده. والنهارده، لما بشوفك بقيتي دكتورة، مش قادرة أوصف
-    فرحتي بيكي. أنا فخورة بالبنت اللي شفتها من البداية
-    وهي بتسعى وتتعب وتكمل لحد ما وصلت للحظة دي.
+        <br><br>
 
-    <br><br>
+        برغم كل حاجة، لسه فاكرة إني كنت بشوفك بتاخدي خطوة
+        ورا خطوة ناحية حلمك. كنت بستنى اليوم اللي أشوفك فيه
+        وإنتِ رايحة كليتك، وأقول يا رب لعلّي أعيش معاها الشعور
+        ده. والنهارده، لما بشوفك بقيتي دكتورة، مش قادرة أوصف
+        فرحتي بيكي. أنا فخورة بالبنت اللي شفتها من البداية
+        وهي بتسعى وتتعب وتكمل لحد ما وصلت للحظة دي.
 
-    بدعي ربنا يباركلك في علمك وخطواتك ومستقبلك، ويجعل
-    علمك سبب في شفاء ناس كتير، ويفتحلك أبواب الخير والنجاح،
-    ويجمعنا في جنته زي ما جمعنا في الدنيا. ومهما الحياة
-    أخدت كل واحدة فينا في طريق، أتمنى تفضلي دايمًا فاكرة
-    إنتِ غالية عندي قد إيه.
+        <br><br>
 
-    <br><br>
+        بدعي ربنا يباركلك في علمك وخطواتك ومستقبلك، ويجعل
+        علمك سبب في شفاء ناس كتير، ويفتحلك أبواب الخير والنجاح،
+        ويجمعنا في جنته زي ما جمعنا في الدنيا. ومهما الحياة
+        أخدت كل واحدة فينا في طريق، أتمنى تفضلي دايمًا فاكرة
+        إنتِ غالية عندي قد إيه.
 
-    مبروك يا دكتورتي وحبيبتي. بحبك زي أول يوم، وهفضل
-    دايمًا فخورة بيكي. وعقبال كل الأحلام الحلوة اللي لسه
-    مستنياكي. بحبك جدًا ♡
-  </p>
+        <br><br>
 
-  <div class="signature">
-    With love,<br>
-    Your favourite Engineer, Manoon ♡<br>
-    Made with love by Eng. Amany Thabet ♡
-  </div>
-</div>
-</section>
-
+        مبروك يا دكتورتي وحبيبتي. بحبك زي أول يوم، وهفضل
+        دايمًا فخورة بيكي. وعقبال كل الأحلام الحلوة اللي لسه
+        مستنياكي. بحبك جدًا ♡
+      </p>
 
       <div class="signature">
         With love,<br>
-        Your favourite Engineer manoon ♡
-        Made by Eng :Amany Thabet ♡
+        Your favourite Engineer, Manoon ♡<br>
+        Made with love by Eng. Amany Thabet ♡
       </div>
+
     </div>
   </section>
 
@@ -674,7 +683,7 @@ footer {
 
 <script>
 const heart = document.getElementById('heart');
-const letter = document.getElementById('letter');
+const letter = document.getElementById('letterContent');
 
 heart.addEventListener('click', () => {
   const open = letter.classList.toggle('show');
@@ -691,7 +700,9 @@ heart.addEventListener('click', () => {
     }, 80);
   }
 });
-  const photos = document.querySelectorAll('.photo');
+
+// Photos reveal animation
+const photos = document.querySelectorAll('.photo');
 
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
